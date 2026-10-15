@@ -45,6 +45,9 @@ export const MobileAppDev: React.FC = () => {
         { category: 'Backend', items: 'Node.js, Firebase, Supabase, AWS Amplify' },
         { category: 'Analytics', items: 'Firebase Analytics, Mixpanel, Amplitude' }
       ]}
+      highlights={['iOS & Android', 'Cross-platform', 'Enterprise apps', 'Payments', 'Offline sync', 'App store launch']}
+      marks={['Flutter', 'Swift', 'Kotlin', 'Android', 'Firebase', 'Node.js']}
+      image="/brand/medibook-ui.jpg"
       faqs={[
         {
           question: 'Should I build a native app or a cross-platform app?',

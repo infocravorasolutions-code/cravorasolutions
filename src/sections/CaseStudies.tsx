@@ -1,112 +1,62 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
-const caseStudies = [
+const STUDIES = [
   {
-    title: 'FinTrack — Fintech Dashboard (UK)',
-    description: 'A London-based fintech needed a real-time analytics dashboard for their 10,000+ users. We built it in 11 weeks.',
-    result: '40% drop in support tickets and a Series A raised 3 months later.',
-    tags: ['Fintech', 'React', 'Node.js'],
+    title: 'FinTrack — Real-time Wealth Dashboard',
+    category: 'Fintech',
+    result: '40% reduction in support calls; Series A secured.',
+    image: '/brand/fintrack-ui.jpg',
   },
   {
-    title: 'MediBook — Healthcare Scheduling App (UAE)',
-    description: 'A UAE clinic chain needed patients to book, reschedule, and get reminders without staff involvement. We delivered a full mobile app in 9 weeks.',
-    result: '60% reduction in no-shows.',
-    tags: ['Healthcare', 'Mobile App', 'Flutter'],
+    title: 'MediBook — Clinic Management System',
+    category: 'Healthcare',
+    result: '60% decrease in no-shows; 25,000+ bookings in 6 months.',
+    image: '/brand/medibook-ui.jpg',
   },
   {
-    title: 'LearnLoop — EdTech SaaS (India)',
-    description: 'An education startup needed a full LMS platform before their school partnership deadline. We launched in 8 weeks.',
-    result: '3,000 active students in month one.',
-    tags: ['EdTech', 'SaaS', 'Next.js'],
+    title: 'LearnLoop — Multi-tenant LMS',
+    category: 'EdTech',
+    result: 'Launched with 3,000+ students; scaled to 50+ schools.',
+    image: '/brand/learnloop-ui.jpg',
+  },
+  {
+    title: 'PropView — Real Estate CRM',
+    category: 'PropTech',
+    result: '30% increase in lead conversion rate.',
+    image: '/brand/propview-ui.jpg',
   },
 ];
 
 export const CaseStudies: React.FC = () => {
   return (
-    <div
-      id="work"
-      className="relative overflow-hidden py-28"
-      style={{ background: '#fafafa' }}
-    >
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-5"
-            style={{
-              background: '#f3eafd',
-              border: '1px solid rgba(133,58,232,0.2)',
-              color: '#853ae8',
-            }}
-          >
-            Featured Case Studies
-          </div>
-          <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4"
-            style={{ color: '#111' }}
-          >
-            Work we're{' '}
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #853ae8 0%, #722dcc 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              proud of
-            </span>
-          </h2>
+    <section className="bg-[#F8F9FF] py-14 md:py-16" id="work">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">Real Projects. Real Results.</h2>
+          <Link to="/case-studies" className="text-sm font-semibold text-brand hover:text-brand-700">
+            View All Case Studies
+          </Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {caseStudies.map((study, index) => (
-            <div
-              key={index}
-              className="group rounded-3xl p-8 bg-white transition-all duration-300 hover:-translate-y-2 flex flex-col h-full"
-              style={{
-                border: '1.5px solid #f0e8fc',
-                boxShadow: '0 4px 20px rgba(0,0,0,0.03)',
-              }}
-            >
-              <div className="mb-6 flex flex-wrap gap-2">
-                {study.tags.map(tag => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 text-xs font-medium rounded-full"
-                    style={{ background: '#f5f0fd', color: '#853ae8' }}
-                  >
-                    {tag}
-                  </span>
-                ))}
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {STUDIES.map((study) => (
+            <Link key={study.title} to="/case-studies" className="group overflow-hidden rounded-[20px] border border-slate-200 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+              <img src={study.image} alt={`${study.title} interface`} loading="lazy" className="h-52 w-full bg-slate-50 object-cover object-top" />
+              <div className="flex items-start justify-between gap-4 p-5">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-brand">{study.category}</p>
+                  <h3 className="mt-1 text-lg font-semibold text-navy">{study.title}</h3>
+                  <p className="mt-2 text-sm text-slate-600">{study.result}</p>
+                </div>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-navy group-hover:border-brand group-hover:text-brand">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
               </div>
-              <h3 className="text-xl font-bold mb-4" style={{ color: '#111' }}>
-                {study.title}
-              </h3>
-              <p className="text-sm leading-relaxed mb-6 flex-grow" style={{ color: '#6b7280' }}>
-                {study.description}
-              </p>
-              <div className="p-4 rounded-2xl" style={{ background: '#f0fdf4', border: '1px solid #bbf7d0' }}>
-                <p className="text-sm font-medium" style={{ color: '#166534' }}>
-                  <strong>Result:</strong> {study.result}
-                </p>
-              </div>
-            </div>
+            </Link>
           ))}
         </div>
-
-        <div className="mt-12 text-center">
-          <button
-            onClick={() => {
-              window.location.href = '/portfolio';
-            }}
-            className="inline-flex items-center gap-2 text-sm font-bold transition-all duration-300 hover:gap-3"
-            style={{ color: '#853ae8' }}
-          >
-            See all case studies <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
       </div>
-    </div>
+    </section>
   );
 };

@@ -45,6 +45,9 @@ export const AiAutomation: React.FC = () => {
         { category: 'Automation', items: 'n8n, Make, custom Python pipelines' },
         { category: 'Deployment', items: 'AWS SageMaker, Vertex AI, Docker, FastAPI' }
       ]}
+      highlights={['AI chatbots', 'Document Q&A', 'Workflow automation', 'Data extraction', 'Search', 'Custom agents']}
+      marks={['Python', 'LangChain', 'n8n', 'Node.js', 'Firebase']}
+      image="/brand/hero-dashboard.jpg"
       faqs={[
         {
           question: 'How do you ensure AI accuracy (no hallucinations)?',

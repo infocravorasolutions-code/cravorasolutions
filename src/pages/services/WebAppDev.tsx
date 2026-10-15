@@ -45,6 +45,9 @@ export const WebAppDev: React.FC = () => {
         { category: 'Cloud', items: 'AWS (EC2, S3, Lambda, RDS), Google Cloud Platform, Vercel, Netlify' },
         { category: 'DevOps', items: 'Docker, Kubernetes, GitHub Actions, CI/CD pipelines, Terraform' }
       ]}
+      highlights={['Admin dashboards', 'Customer portals', 'SaaS web apps', 'Live dashboards', 'API development', 'Legacy systems']}
+      marks={['React', 'Next.js', 'Node.js', 'Python', 'Django', 'Laravel', 'TypeScript', 'PostgreSQL']}
+      image="/brand/hero-dashboard.jpg"
       faqs={[
         {
           question: 'How long does it take to build a custom web app?',

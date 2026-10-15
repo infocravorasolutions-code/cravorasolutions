@@ -16,18 +16,28 @@ export const mailService = {
   },
 
   /**
-   * Sends a requirement inquiry email to the specified address.
-   * Also sends a notification to the admin.
-   * 
-   * @param email The user's email address
-   * @returns Promise<EmailJSResponseStatus>
+   * Sends a requirement inquiry. Existing pages call this with an email only.
+   * A second argument is optional so fuller forms can include extra fields
+   * without changing the required signature.
    */
-  sendInquiry: async (email: string) => {
+  sendInquiry: async (
+    email: string,
+    details?: { name?: string; phone?: string; company?: string; project?: string }
+  ) => {
+    const extra = [
+      details?.name && `Name: ${details.name}`,
+      details?.phone && `Phone: ${details.phone}`,
+      details?.company && `Company: ${details.company}`,
+      details?.project && `Project: ${details.project}`,
+    ].filter(Boolean);
+
     const templateParams = {
       user_email: email,
       admin_email: 'info@cravorasolutions.com',
-      reply_to: 'info@cravorasolutions.com',
-      message: 'A new user has expressed interest in our services. Please follow up regarding their requirements.',
+      reply_to: email || 'info@cravorasolutions.com',
+      message: extra.length
+        ? extra.join('\n')
+        : 'A new user has expressed interest in our services. Please follow up regarding their requirements.',
     };
 
     try {

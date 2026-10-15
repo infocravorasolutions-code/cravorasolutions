@@ -45,6 +45,9 @@ export const MvpDevelopment: React.FC = () => {
         { category: 'Payments', items: 'Stripe' },
         { category: 'Deployment', items: 'Vercel, Railway, AWS Lightsail' }
       ]}
+      highlights={['Discovery workshop', 'Prototypes', 'Web or mobile', 'Payments', 'Analytics', 'Launch support']}
+      marks={['Next.js', 'React', 'Flutter', 'Node.js', 'Firebase', 'Stripe']}
+      image="/brand/learnloop-ui.jpg"
       faqs={[
         {
           question: 'Can we add more features later?',

@@ -1,208 +1,190 @@
 import React, { useState } from 'react';
-import { Code, Smartphone, Cloud, Network, Brain, Zap, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, AppWindow, Smartphone, Boxes, Bot, Cloud, ScanSearch, Store, Users, Layers, Puzzle, type LucideIcon } from 'lucide-react';
+import { TechIcon } from '../components/ui/TechIcon';
 
-const capabilities = [
+type Category = 'All' | 'Development' | 'Software Solutions' | 'AI & Automation' | 'E-commerce' | 'Data & Scraping' | 'IT Staffing' | 'Other Services';
+
+type Service = {
+  title: string;
+  category: Exclude<Category, 'All'>;
+  description: string;
+  points: string[];
+  href: string;
+  icon: LucideIcon;
+  mark?: string;
+  marks?: string[];
+  tint: string;
+};
+
+const FILTERS: Category[] = ['All', 'Development', 'Software Solutions', 'AI & Automation', 'E-commerce', 'Data & Scraping', 'IT Staffing', 'Other Services'];
+
+const SERVICES: Service[] = [
   {
-    icon: Code,
-    title: 'Custom Web Applications',
-    description:
-      'Portals, dashboards, internal tools, client-facing platforms. If you can describe it, we can build it.',
-    features: ['React & Next.js', 'Node.js & Django', 'Client Portals', 'Dashboards'],
-    accent: '#853ae8',
-    lightBg: '#f5f0fd',
-    lightBorder: '#e4d4f8',
+    title: 'Web Application Development',
+    category: 'Development',
+    description: 'Custom web software for portals, dashboards, and client-facing products.',
+    points: ['Custom Web Applications', 'SaaS Product Development', 'Admin Panels & Dashboards'],
+    href: '/services/web-application-development',
+    icon: AppWindow,
+    marks: ['React', 'Next.js', 'Node.js', 'TypeScript'],
+    tint: 'bg-blue-50 text-blue-600',
   },
   {
+    title: 'Mobile App Development',
+    category: 'Development',
+    description: 'iOS and Android apps, including cross-platform builds with Flutter and React Native.',
+    points: ['React Native', 'Android & iOS', 'App Maintenance & Support'],
+    href: '/services/mobile-app-development',
     icon: Smartphone,
-    title: 'Mobile Apps',
-    description:
-      'iOS, Android, or cross-platform. Fast, smooth, and built to scale from Day 1.',
-    features: ['iOS & Android', 'React Native & Flutter', 'App Store Deployment', 'Native Performance'],
-    accent: '#722dcc',
-    lightBg: '#ede5fd',
-    lightBorder: '#d8c8fb',
+    marks: ['Flutter', 'React Native', 'Swift', 'Kotlin'],
+    tint: 'bg-emerald-50 text-emerald-600',
   },
   {
+    title: 'Custom Software Development',
+    category: 'Software Solutions',
+    description: 'Internal systems built around how your business actually operates.',
+    points: ['ERP & CRM', 'Enterprise Applications', 'Workflow Automation'],
+    href: '/contact',
+    icon: Boxes,
+    tint: 'bg-indigo-50 text-indigo-600',
+  },
+  {
+    title: 'AI / ML Development',
+    category: 'AI & Automation',
+    description: 'Practical AI inside products and workflows, from chat to document processing.',
+    points: ['AI Chatbots', 'Machine Learning', 'Data Analytics & Prediction'],
+    href: '/services/ai-automation-solutions',
+    icon: Bot,
+    tint: 'bg-violet-50 text-violet-600',
+  },
+  {
+    title: 'Odoo Development',
+    category: 'Software Solutions',
+    description: 'Customization and implementation for teams standardizing operations on Odoo.',
+    points: ['Odoo Customization', 'Module Development', 'Implementation & Support'],
+    href: '/contact',
+    icon: Puzzle,
+    mark: 'Odoo',
+    tint: 'bg-purple-50 text-purple-600',
+  },
+  {
+    title: 'Web Scraping & Data Solutions',
+    category: 'Data & Scraping',
+    description: 'Structured data collection for research, monitoring, and internal tools.',
+    points: ['Web Scraping', 'Competitor Monitoring', 'Data Extraction'],
+    href: '/contact',
+    icon: ScanSearch,
+    tint: 'bg-cyan-50 text-cyan-600',
+  },
+  {
+    title: 'Cloud & DevOps',
+    category: 'Software Solutions',
+    description: 'Cloud hosting, pipelines, and deployment for the products we build.',
+    points: ['Cloud Infrastructure', 'CI/CD', 'Monitoring & Deployment'],
+    href: '/contact',
     icon: Cloud,
-    title: 'SaaS Products',
-    description:
-      'Have a software idea you want to turn into a business? We\'ll build your SaaS from scratch — architecture, auth, billing, everything.',
-    features: ['Multi-tenant', 'Stripe Billing', 'User Auth', 'Admin Panels'],
-    accent: '#853ae8',
-    lightBg: '#f5f0fd',
-    lightBorder: '#e4d4f8',
+    marks: ['AWS', 'Google Cloud', 'Docker', 'Kubernetes'],
+    tint: 'bg-sky-50 text-sky-600',
   },
   {
-    icon: Network,
-    title: 'API & Integrations',
-    description:
-      'Connecting tools that weren\'t designed to talk to each other is what we do every week. Stripe, Salesforce, WhatsApp, you name it.',
-    features: ['REST APIs', 'System Sync', 'Third-party APIs', 'Legacy Integration'],
-    accent: '#722dcc',
-    lightBg: '#ede5fd',
-    lightBorder: '#d8c8fb',
+    title: 'Amazon Seller Tools',
+    category: 'E-commerce',
+    description: 'Automation around seller operations, research, and price tracking.',
+    points: ['Seller Automation', 'Product Research', 'Price Monitoring'],
+    href: '/contact',
+    icon: Store,
+    tint: 'bg-amber-50 text-amber-600',
   },
   {
-    icon: Brain,
-    title: 'AI & Automation',
-    description:
-      'Cut hours of manual work. We build AI-powered features and workflow automations that actually save your team time — not just look impressive in demos.',
-    features: ['Custom LLMs', 'Workflow Automation', 'Data Extraction', 'Chatbots'],
-    accent: '#853ae8',
-    lightBg: '#f5f0fd',
-    lightBorder: '#e4d4f8',
+    title: 'IT Staffing & Consulting',
+    category: 'IT Staffing',
+    description: 'Engineers who join your team for a product, a sprint, or a longer engagement.',
+    points: ['Dedicated Developers', 'Team Augmentation', 'Project-Based Hiring'],
+    href: '/contact',
+    icon: Users,
+    tint: 'bg-rose-50 text-rose-600',
   },
   {
-    icon: Zap,
-    title: 'MVP Development',
-    description:
-      'You need to validate your idea fast without burning your runway. We\'ve launched dozens of MVPs in 6–10 weeks. Lean, functional, investor-ready.',
-    features: ['6-10 Week Delivery', 'Core Features', 'Investor Ready', 'Lean Architecture'],
-    accent: '#722dcc',
-    lightBg: '#ede5fd',
-    lightBorder: '#d8c8fb',
+    title: 'Other Services',
+    category: 'Other Services',
+    description: 'SaaS platforms, MVPs, and API integrations that sit alongside the work above.',
+    points: ['SaaS Development', 'MVP Development', 'API Integrations'],
+    href: '/services/saas-development',
+    icon: Layers,
+    tint: 'bg-slate-100 text-slate-700',
   },
 ];
 
-type Capability = typeof capabilities[0];
-
-const CapabilityCard: React.FC<Capability> = ({
-  icon: Icon,
-  title,
-  description,
-  features,
-  accent,
-  lightBg,
-  lightBorder,
-}) => {
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <div
-      className="relative rounded-3xl p-8 cursor-pointer transition-all duration-300"
-      style={{
-        background: hovered ? lightBg : '#fff',
-        border: `1.5px solid ${hovered ? lightBorder : '#f0e8fc'}`,
-        boxShadow: hovered
-          ? '0 12px 36px rgba(133,58,232,0.12)'
-          : '0 2px 12px rgba(0,0,0,0.04)',
-        transform: hovered ? 'translateY(-3px)' : 'none',
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {/* Icon */}
-      <div
-        className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-6 transition-all duration-300"
-        style={{
-          background: lightBg,
-          color: accent,
-          transform: hovered ? 'scale(1.08)' : 'scale(1)',
-        }}
-      >
-        <Icon className="w-7 h-7" />
-      </div>
-
-      {/* Title + arrow */}
-      <div className="flex items-start justify-between mb-4">
-        <h3
-          className="text-xl font-bold leading-tight"
-          style={{ color: '#111' }}
-        >
-          {title}
-        </h3>
-        <ArrowUpRight
-          className="w-5 h-5 flex-shrink-0 ml-2 mt-1 transition-all duration-300"
-          style={{
-            color: accent,
-            opacity: hovered ? 1 : 0.3,
-            transform: hovered ? 'translate(2px,-2px)' : 'none',
-          }}
-        />
-      </div>
-
-      {/* Description */}
-      <p className="text-sm leading-relaxed mb-6" style={{ color: '#6b7280' }}>
-        {description}
-      </p>
-
-      {/* Features */}
-      <div className="flex flex-wrap gap-2">
-        {features.map((f) => (
-          <span
-            key={f}
-            className="px-3 py-1.5 rounded-full text-xs font-medium"
-            style={{
-              background: lightBg,
-              border: `1px solid ${lightBorder}`,
-              color: accent,
-            }}
-          >
-            {f}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
-
 export const Capabilities: React.FC = () => {
-  return (
-    <div
-      id="capabilities"
-      className="relative overflow-hidden py-28"
-      style={{ background: '#fafafa' }}
-    >
-      {/* Faint grid */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(133,58,232,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(133,58,232,0.04) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }}
-      />
+  const [filter, setFilter] = useState<Category>('All');
+  const visible = filter === 'All' ? SERVICES : SERVICES.filter((service) => service.category === filter);
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <div className="text-center mb-14">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-5"
-            style={{
-              background: '#f3eafd',
-              border: '1px solid rgba(133,58,232,0.2)',
-              color: '#853ae8',
-            }}
-          >
-            Our Expertise
-          </div>
-          <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4"
-            style={{ color: '#111' }}
-          >
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #853ae8 0%, #722dcc 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              What we build
-            </span>
-          </h2>
-          <p className="text-base sm:text-lg max-w-3xl mx-auto" style={{ color: '#6b7280' }}>
-            We specialise in six areas — not because we picked them arbitrarily, but because these are exactly what growing startups and SMBs need most.
+  return (
+    <section className="bg-[#F8F9FF] py-14 md:py-16" id="services">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">End-to-End Digital Solutions</h2>
+          <p className="mt-3 text-base leading-relaxed text-slate-600">
+            From idea to execution, we provide complete technology solutions to help your business grow faster and work smarter.
           </p>
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {capabilities.map((cap) => (
-            <CapabilityCard key={cap.title} {...cap} />
+        <div className="mt-6 flex gap-2 overflow-x-auto pb-1">
+          {FILTERS.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setFilter(item)}
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium ${
+                filter === item ? 'bg-navy text-white' : 'border border-slate-200 bg-white text-slate-600 hover:border-brand-200'
+              }`}
+            >
+              {item}
+            </button>
           ))}
         </div>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map((service) => {
+            const Icon = service.icon;
+            return (
+              <article key={service.title} className="flex flex-col rounded-[20px] border border-slate-200 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+                <div className="flex items-center gap-3">
+                  <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${service.tint}`}>
+                    {service.mark ? <TechIcon name={service.mark} className="h-5 w-5" /> : <Icon className="h-5 w-5" />}
+                  </span>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{service.category}</p>
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-navy">{service.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{service.description}</p>
+                {service.marks && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {service.marks.map((mark) => (
+                      <span key={mark} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-600">
+                        <TechIcon name={mark} className="h-3.5 w-3.5" />
+                        {mark}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
+                  {service.points.map((point) => (
+                    <li key={point} className="flex gap-2">
+                      <span className="text-brand">•</span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <Link to={service.href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:text-brand-700">
+                  Learn More
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </article>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

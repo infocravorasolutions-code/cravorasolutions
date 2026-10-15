@@ -7,7 +7,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-1 pt-24 pb-16">{children}</main>
+      <main className="flex-1 pt-[72px]">{children}</main>
       <Footer />
 
       {/* Sticky Conversion Anchor: WhatsApp */}

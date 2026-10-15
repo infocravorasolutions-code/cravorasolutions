@@ -45,6 +45,9 @@ export const SaaSDevelopment: React.FC = () => {
         { category: 'Database', items: 'PostgreSQL (multi-schema), Redis, MongoDB' },
         { category: 'Infrastructure', items: 'AWS (ECS, RDS, S3), GCP, Terraform, Docker' }
       ]}
+      highlights={['Multi-tenant', 'Subscription billing', 'SSO & access', 'Usage dashboards', 'White-labelling', 'Admin panels']}
+      marks={['Next.js', 'Node.js', 'Python', 'Stripe', 'PostgreSQL', 'Docker']}
+      image="/brand/fintrack-ui.jpg"
       faqs={[
         {
           question: 'Do you handle the subscription billing setup?',
