@@ -2,12 +2,10 @@ import React from 'react';
 import { Hero } from '../sections/Hero';
 import { Capabilities } from '../sections/Capabilities';
 import { Process } from '../sections/Process';
-import { CaseStudies } from '../sections/CaseStudies';
 import { Testimonials } from '../sections/Testimonials';
 import { FAQ } from '../sections/FAQ';
 import { CTA } from '../sections/CTA';
 import { BrandMarquee } from '../components/ui/BrandMarquee';
-import { Stats } from '../sections/Stats';
 import { AboutPreview } from '../sections/AboutPreview';
 import { Industries } from '../sections/Industries';
 import { TechStack } from '../sections/TechStack';
@@ -22,23 +20,21 @@ export const Home: React.FC = () => {
   return (
     <>
       <SEO
-        title="IT Solutions & Custom Software Development | Cravora Solutions"
-        description="Cravora Solutions builds web, mobile, and custom software that helps businesses streamline operations and grow. 50+ projects across 12+ countries."
+        title="Custom Software, Web & Mobile App Development | Cravora Solutions"
+        description="Cravora Solutions helps startups and growing businesses plan, design, and build web applications, mobile apps, SaaS products, and custom software."
         canonical="https://cravorasolutions.com/"
         schema={getOrganizationSchema()}
       />
       <Hero />
       <BrandMarquee />
-      <Stats />
       <AboutPreview />
       <Capabilities />
       <HireBand />
       <Process />
-      <CaseStudies />
       <Industries />
-      <Testimonials />
-      <TechStack />
       <WhyCravora />
+      <TechStack />
+      <Testimonials />
       <TeamStrip />
       <HomeInsights />
       <FAQ />
