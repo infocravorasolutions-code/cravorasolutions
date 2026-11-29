@@ -1,49 +1,35 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Handshake, Lightbulb, RefreshCw } from 'lucide-react';
+import { ArrowUpRight, Handshake, Lightbulb, RefreshCw } from 'lucide-react';
 
 const VALUES = [
-  { icon: Handshake, title: 'Client-First Approach', text: 'If an idea has a flaw, we say so before it costs you time.' },
-  { icon: Lightbulb, title: 'Innovative Solutions', text: 'We pick the stack that fits the product, not the one that is easiest for us.' },
-  { icon: RefreshCw, title: 'Long-Term Partnership', text: 'Software that can grow with you, plus support after launch.' },
+  { icon: Handshake, title: 'Straightforward collaboration', text: 'Clear conversations, honest feedback, and shared decisions.' },
+  { icon: Lightbulb, title: 'Engineering with purpose', text: 'Technology choices guided by your product and business goals.' },
+  { icon: RefreshCw, title: 'Built for the long term', text: 'A team that can keep improving the product after launch.' },
 ];
 
-export const AboutPreview: React.FC = () => {
-  return (
-    <section className="bg-white py-14 md:py-16">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">Your Technology Partner for Long-Term Growth</h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Cravora helps businesses turn ideas into scalable digital products. We plan the architecture first, build web, mobile, and SaaS software, and stay involved after launch.
-          </p>
-          <div className="mt-6 grid gap-3">
-            {VALUES.map((item) => (
-              <div key={item.title} className="flex gap-3 rounded-2xl border border-slate-200 bg-[#F8F9FF] p-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand shadow-sm">
-                  <item.icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-sm font-semibold text-navy">{item.title}</h3>
-                  <p className="mt-1 text-sm text-slate-600">{item.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <Link to="/about" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-700">
-            More About Us
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+export const AboutPreview: React.FC = () => (
+  <section className="bg-white py-20 sm:py-24">
+    <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20 lg:px-10">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600">A partner from day one</p>
+        <h2 className="mt-4 text-3xl font-bold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">Technology should move your business forward.</h2>
+        <p className="mt-6 text-base leading-8 text-slate-600">Cravora helps businesses turn ideas into dependable digital products. We plan the architecture, design the experience, build the software, and stay involved as it grows.</p>
+        <div className="mt-9 space-y-6">
+          {VALUES.map((item) => (
+            <div key={item.title} className="flex gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><item.icon className="h-5 w-5" /></span>
+              <div><h3 className="text-base font-semibold text-slate-950">{item.title}</h3><p className="mt-1 text-sm leading-6 text-slate-600">{item.text}</p></div>
+            </div>
+          ))}
         </div>
-        <div className="overflow-hidden rounded-[20px] border border-slate-200 shadow-[0_16px_40px_rgba(15,23,42,0.08)]">
-          <img
-            src="/brand/office-work.jpg"
-            alt="Cravora team at work in the Ahmedabad office"
-            loading="lazy"
-            className="h-full max-h-[460px] w-full object-cover"
-          />
-        </div>
+        <Link to="/about" className="mt-9 inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-indigo-600 hover:text-indigo-700">Meet Cravora <ArrowUpRight className="h-4 w-4" /></Link>
       </div>
-    </section>
-  );
-};
+      <div className="relative">
+        <div className="absolute -inset-5 -z-10 rounded-[2rem] bg-indigo-50" />
+        <img src="/brand/office-work.jpg" alt="Cravora team collaborating on a project" loading="lazy" className="aspect-[5/4] w-full rounded-[1.5rem] object-cover shadow-[0_24px_60px_rgba(15,23,42,0.12)]" />
+        <div className="absolute -bottom-5 left-5 rounded-xl border border-slate-100 bg-white px-5 py-4 shadow-lg sm:left-8"><p className="text-sm font-semibold text-slate-950">One connected team</p><p className="mt-1 text-xs text-slate-500">Strategy · Design · Engineering</p></div>
+      </div>
+    </div>
+  </section>
+);
