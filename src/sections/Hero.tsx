@@ -1,178 +1,88 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUpRight, Bot, Braces, Check, Code2, Layers3, Smartphone, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bot, Code2, Layers3, Smartphone, Sparkles } from 'lucide-react';
 
-const SERVICES = [
+const NETWORK_NODES = Array.from({ length: 34 }, (_, index) => ({
+  x: 12 + ((index * 37) % 76),
+  y: 10 + ((index * 53) % 80),
+  r: index % 5 === 0 ? 2.2 : 1.2,
+}));
+
+const BUILD_ITEMS = [
   { icon: Code2, label: 'Web platforms' },
-  { icon: Smartphone, label: 'Mobile apps' },
+  { icon: Smartphone, label: 'Mobile applications' },
   { icon: Layers3, label: 'SaaS products' },
-  { icon: Bot, label: 'AI & automation' },
+  { icon: Bot, label: 'AI solutions' },
 ];
-
-const STACK = ['React', 'Node.js', 'TypeScript', 'React Native'];
 
 export const Hero: React.FC = () => {
   const reduceMotion = useReducedMotion();
-
   return (
-    <section className="relative isolate overflow-hidden bg-[#F7F8FC]">
+    <section className="relative isolate min-h-[680px] overflow-hidden bg-[#07143D] pt-[72px] text-white lg:min-h-[740px]">
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-indigo-100/70 blur-3xl" />
-        <div className="absolute -bottom-48 left-[-8rem] h-[30rem] w-[30rem] rounded-full bg-sky-100/60 blur-3xl" />
-        <div className="absolute inset-0 opacity-[0.24]" style={{ backgroundImage: 'radial-gradient(#94A3B8 0.7px, transparent 0.7px)', backgroundSize: '22px 22px' }} />
+        <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(rgba(119,158,255,.65) .75px, transparent .75px)', backgroundSize: '22px 22px' }} />
+        <div className="absolute -left-48 bottom-[-18rem] h-[38rem] w-[38rem] rounded-full bg-blue-700/30 blur-[110px]" />
+        <div className="absolute right-[-10rem] top-[-12rem] h-[36rem] w-[36rem] rounded-full bg-indigo-500/20 blur-[100px]" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#102b78]/50 to-transparent" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 md:pb-20 md:pt-20 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-8 lg:pt-24">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: 'easeOut' }}
-          className="relative z-10"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white/85 px-3.5 py-2 text-xs font-semibold tracking-wide text-indigo-700 shadow-sm sm:text-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-600" />
-            </span>
-            YOUR PARTNER IN DIGITAL PRODUCT ENGINEERING
+      <div className="mx-auto grid min-h-[608px] max-w-7xl items-center gap-8 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-4 lg:px-10 lg:py-24">
+        <motion.div initial={reduceMotion ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }} className="relative z-10 max-w-2xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-300/[0.08] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.18em] text-blue-100 sm:text-xs">
+            <Sparkles className="h-3.5 w-3.5 text-cyan-300" /> Digital product engineering
           </div>
-
-          <h1 className="mt-7 max-w-3xl text-[2.7rem] font-extrabold leading-[1.08] tracking-[-0.055em] text-slate-950 sm:text-5xl lg:text-[4.15rem]">
-            Turn ambitious ideas into
-            <span className="relative mt-1 block text-indigo-600">
-              digital products
-              <span className="absolute -bottom-1 left-0 -z-10 h-3 w-[78%] rounded-full bg-indigo-100/90 sm:h-4" />
-            </span>
-            that move business forward.
+          <h1 className="mt-7 max-w-2xl text-[2.65rem] font-semibold leading-[1.08] tracking-[-.055em] text-white sm:text-6xl lg:text-[4.35rem]">
+            Turning business ideas into
+            <span className="mt-2 block bg-gradient-to-r from-cyan-300 via-blue-300 to-indigo-300 bg-clip-text text-transparent">powerful digital products.</span>
           </h1>
-
-          <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-            We design, build, and evolve web applications, mobile experiences, SaaS platforms, and intelligent software around the way your business works.
+          <p className="mt-7 max-w-xl text-base leading-8 text-blue-100/75 sm:text-lg">
+            We design, engineer, and scale web platforms, mobile applications, SaaS products, and AI-powered solutions that help businesses move forward.
           </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link to="/contact" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(79,70,229,0.22)] transition hover:-translate-y-0.5 hover:bg-indigo-700">
-              Discuss your project
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link to="/contact" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#345BEA] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(37,84,235,.32)] transition hover:-translate-y-0.5 hover:bg-[#456BFF]">
+              Start a project <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-            <Link to="/portfolio" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-300 bg-white/80 px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-indigo-300 hover:bg-white">
-              Explore our work
-              <ArrowRight className="h-4 w-4" />
+            <Link to="/case-studies" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10">
+              Explore our work <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-
-          <div className="mt-10 border-t border-slate-200 pt-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">What we build</p>
+          <div className="mt-12 border-t border-white/15 pt-6">
+            <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-blue-200/55">From strategy to software</p>
             <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4">
-              {SERVICES.map(({ icon: Icon, label }) => (
-                <div key={label} className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm ring-1 ring-slate-200/80">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span>{label}</span>
-                </div>
-              ))}
+              {BUILD_ITEMS.map(({ icon: Icon, label }) => <div key={label} className="flex items-center gap-2.5 text-xs font-medium text-blue-50/85 sm:text-sm"><Icon className="h-4 w-4 shrink-0 text-cyan-300" />{label}</div>)}
             </div>
           </div>
         </motion.div>
 
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 28, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.75, delay: 0.12, ease: 'easeOut' }}
-          className="relative mx-auto w-full max-w-[590px] lg:ml-auto"
-        >
-          <div className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-indigo-200/70 via-white/20 to-sky-200/70 blur-2xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-slate-800/10 bg-[#101827] p-3 shadow-[0_32px_90px_rgba(15,23,42,0.22)] sm:p-4">
-            <div className="flex items-center justify-between border-b border-white/10 px-3 pb-3 pt-1">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-              </div>
-              <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-medium text-slate-400">
-                <Braces className="h-3 w-3 text-indigo-300" />
-                product.workspace
-              </div>
-              <span className="w-10" />
-            </div>
-
-            <div className="grid gap-3 p-2 sm:grid-cols-[1fr_0.8fr] sm:p-3">
-              <div className="rounded-2xl border border-white/10 bg-[#182437] p-4 sm:p-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">Product overview</p>
-                    <p className="mt-2 text-lg font-semibold text-white">Build with clarity.</p>
-                  </div>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-300">
-                    <Sparkles className="h-4 w-4" />
-                  </span>
-                </div>
-                <div className="mt-7 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-slate-400"><span>Discovery</span><span className="text-emerald-300">Complete</span></div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full w-full rounded-full bg-emerald-400" /></div>
-                  <div className="flex items-center justify-between text-xs text-slate-400"><span>Design system</span><span className="text-indigo-300">In progress</span></div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full w-[72%] rounded-full bg-indigo-400" /></div>
-                  <div className="flex items-center justify-between text-xs text-slate-400"><span>Development</span><span className="text-slate-300">Next up</span></div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full w-[28%] rounded-full bg-sky-400" /></div>
-                </div>
-                <div className="mt-7 rounded-xl border border-white/10 bg-[#111C2B] p-3">
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-slate-500">Our approach</p>
-                  <div className="mt-2 flex items-center gap-2 text-xs font-medium text-slate-200"><Check className="h-3.5 w-3.5 text-emerald-300" /> Thoughtful engineering, measurable progress</div>
-                </div>
-              </div>
-
-              <div className="grid grid-rows-[1fr_auto] gap-3">
-                <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-indigo-500 to-violet-700 p-4 sm:p-5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-indigo-100/75">One connected team</p>
-                  <div className="mt-7 flex h-24 items-center justify-center">
-                    <div className="relative flex h-20 w-20 items-center justify-center rounded-[1.6rem] border border-white/25 bg-white/10 shadow-inner">
-                      <Layers3 className="h-9 w-9 text-white" />
-                      <span className="absolute -right-5 top-0 flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-[#182437] text-indigo-200"><Code2 className="h-4 w-4" /></span>
-                      <span className="absolute -bottom-3 -left-5 flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-[#182437] text-indigo-200"><Bot className="h-4 w-4" /></span>
-                    </div>
-                  </div>
-                  <p className="mt-5 text-sm font-semibold text-white">From first sketch to launch</p>
-                  <p className="mt-1 text-xs leading-5 text-indigo-100/75">Strategy, design, engineering, and support.</p>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-[#182437] p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Technology toolkit</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {STACK.map((item) => <span key={item} className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-medium text-slate-300">{item}</span>)}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center justify-between border-t border-white/10 px-3 pb-1 pt-3 text-[10px] text-slate-500">
-              <span>Designed for real-world workflows</span>
-              <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Built to scale</span>
-            </div>
+        <motion.div initial={reduceMotion ? false : { opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .9, delay: .1 }} className="relative mx-auto flex aspect-square w-full max-w-[510px] items-center justify-center">
+          <div className="absolute inset-[8%] rounded-full border border-cyan-300/10" />
+          <div className="absolute inset-[17%] rounded-full border border-blue-300/15" />
+          <div className="absolute inset-[26%] rounded-full border border-cyan-200/20" />
+          <div className="absolute inset-[8%] rounded-full" style={{ background: 'radial-gradient(circle at 50% 48%, rgba(21,110,255,.18), rgba(8,29,86,.06) 52%, transparent 72%)', boxShadow: '0 0 90px rgba(25,115,255,.18)' }} />
+          <svg viewBox="0 0 500 500" className="relative z-10 h-full w-full overflow-visible" role="img" aria-label="Abstract connected digital network globe">
+            <defs>
+              <radialGradient id="cravoraOrb" cx="42%" cy="35%"><stop offset="0%" stopColor="#1D8CFF" stopOpacity=".22" /><stop offset="72%" stopColor="#0A2A70" stopOpacity=".08" /><stop offset="100%" stopColor="#07143D" stopOpacity="0" /></radialGradient>
+              <linearGradient id="cravoraLine" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#48E5FF" stopOpacity=".9" /><stop offset="1" stopColor="#667BFF" stopOpacity=".15" /></linearGradient>
+            </defs>
+            <circle cx="250" cy="250" r="190" fill="url(#cravoraOrb)" stroke="#45DDF8" strokeOpacity=".45" strokeWidth="1.2" />
+            <ellipse cx="250" cy="250" rx="190" ry="74" fill="none" stroke="#4CDCF8" strokeOpacity=".35" />
+            <ellipse cx="250" cy="250" rx="190" ry="128" fill="none" stroke="#4CDCF8" strokeOpacity=".24" transform="rotate(-48 250 250)" />
+            <ellipse cx="250" cy="250" rx="190" ry="128" fill="none" stroke="#4CDCF8" strokeOpacity=".24" transform="rotate(48 250 250)" />
+            <ellipse cx="250" cy="250" rx="76" ry="190" fill="none" stroke="#4CDCF8" strokeOpacity=".24" />
+            <path d="M60 250H440M90 175Q250 225 410 175M90 325Q250 275 410 325M130 110Q250 250 370 390M370 110Q250 250 130 390" fill="none" stroke="url(#cravoraLine)" strokeOpacity=".35" strokeWidth="1" />
+            {NETWORK_NODES.map((node, i) => <circle key={i} cx={node.x * 5} cy={node.y * 5} r={node.r} fill={i % 3 === 0 ? '#A5F3FC' : '#4C9DFF'} opacity={i % 4 === 0 ? .95 : .55} />)}
+            <circle cx="250" cy="250" r="5" fill="#A5F3FC" /><circle cx="250" cy="250" r="17" fill="none" stroke="#67E8F9" strokeOpacity=".6" />
+          </svg>
+          <div className="absolute bottom-[14%] left-[3%] rounded-xl border border-white/15 bg-[#0B2056]/85 px-4 py-3 shadow-xl backdrop-blur-md">
+            <p className="text-[9px] uppercase tracking-[.18em] text-blue-200/60">Connected thinking</p><p className="mt-1 text-xs font-semibold text-white">Ideas into impact</p>
           </div>
-
-          <motion.div
-            animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -left-5 top-[22%] hidden items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-700 shadow-[0_14px_35px_rgba(15,23,42,0.12)] sm:flex"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><Code2 className="h-4 w-4" /></span>
-            Built around your goals
-          </motion.div>
-          <motion.div
-            animate={reduceMotion ? undefined : { y: [0, 7, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-            className="absolute -bottom-5 right-5 hidden items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-700 shadow-[0_14px_35px_rgba(15,23,42,0.12)] sm:flex"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><Check className="h-4 w-4" /></span>
-            Clear, collaborative delivery
-          </motion.div>
+          <div className="absolute right-[2%] top-[18%] rounded-xl border border-cyan-200/20 bg-[#0B2056]/80 px-4 py-3 shadow-xl backdrop-blur-md">
+            <span className="flex items-center gap-2 text-xs font-semibold text-cyan-100"><span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_12px_#67e8f9]" /> Engineering the future</span>
+          </div>
         </motion.div>
       </div>
-
-      <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 pb-7 text-xs font-medium text-slate-400 sm:pb-9">
-        <ArrowDown className="h-3.5 w-3.5" />
-        <span>Explore what we can build together</span>
-      </div>
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-200/30 to-transparent" />
     </section>
   );
 };
